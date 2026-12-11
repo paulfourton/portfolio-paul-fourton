@@ -1,0 +1,51 @@
+{
+  "id": "prj-c0b211a0-847a-478e-a53b-b3d734e44d01",
+  "title": "La Rosalie — Cycle’Up Pyrénées",
+  "url": "projets/la-rosalie.html",
+  "site_url": "https://pafou17-dev.github.io/SAE-203/",
+  "documents": [
+    {
+      "document_id": "doc-a5edc44b-9966-4afd-8bc5-1a5c23c950f0",
+      "src": "images/projets/rosalie/maquettes-responsive.png",
+      "sha256": "17b2e3cf3f5cf261a1931c0d0497bda12c74736880d3c980cc4daf0abb0da3c0",
+      "caption": "Comparaison des mises en page dans Figma, sur téléphone, iPad et ordinateur."
+    },
+    {
+      "document_id": "doc-e60db9ea-7754-4935-b4f5-ff9d75afc00c",
+      "src": "images/projets/rosalie/vue-eclatee.png",
+      "sha256": "146e3474edb6f40db651772b5f22876bda7cae5cf2d2c251119abdb54874439f",
+      "caption": "La vue éclatée : les pièces sont séparées et le châssis est identifié au survol."
+    },
+    {
+      "document_id": "doc-e507ec56-1ef9-444f-9db1-19c85f67477f",
+      "src": "images/projets/rosalie/commentaires.png",
+      "sha256": "54025222453005e27b4e21baa4b454ce1efd005a13fa04569b74be5e47d22f6d",
+      "caption": "L’interface des résultats et commentaires, dans l’état de la capture du 13 novembre 2026."
+    },
+    {
+      "document_id": "doc-36f659c1-42f8-4cce-af89-4d30389e8004",
+      "src": "images/projets/rosalie/vote.png",
+      "sha256": "14f32ac94e3af55b6bafb4d733888aa5f94b63eb5c96116d272183a058e8a79e",
+      "caption": "La boîte à idées : comparaison des trois modèles et choix d’une Rosalie."
+    },
+    {
+      "document_id": "doc-37ebdce0-a4f3-42a2-a7cd-8bfb7390fee8",
+      "src": "images/projets/rosalie/accueil.png",
+      "sha256": "97c32cce844f74ce57d8610a429d38ba5a9d6e41cf106ad2ed01d72a997aed1d",
+      "caption": "L’accueil : la Rosalie Classique dans sa vue assemblée, avec les commandes de la présentation 3D."
+    },
+    {
+      "document_id": "doc-8baf6036-090c-4fc2-ad7a-85c1562265be",
+      "src": "images/projets/rosalie/charte-cycleup.pdf",
+      "sha256": "17ac4c852763f6a9465f8a283fd3fa7945f4c15ce5a6e37591a47f1a71e6e8d6",
+      "caption": "Charte graphique Cycle’Up Pyrénées."
+    },
+    {
+      "document_id": "doc-346be479-6f30-405f-92c7-f54d7994ee75",
+      "src": "images/projets/rosalie/charte-cycleup.png",
+      "sha256": "083a41faf6f9fb9bc3dca47a0ba3599291ca39cbaca35641f9f9caeccbea31c4",
+      "caption": "Aperçu du document de charte graphique Cycle’Up Pyrénées."
+    }
+  ],
+  "personal_role": "Développement du site, charte graphique, logo et making-of de la semaine 1."
+}

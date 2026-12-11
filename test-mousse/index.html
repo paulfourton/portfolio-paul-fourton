@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e8e9df">
+  <meta name="description" content="Un essai interactif : faites pousser la végétation au passage de la souris sur un cube en trois dimensions.">
+  <title>Vivant — feuilles et fleurs interactives</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="mousse.bundle.js?v=2-barres"></script>
+</head>
+<body>
+  <main class="lab">
+    <header><a class="wordmark" href="./" aria-label="Vivant, recommencer l’expérience"><span class="brand-icon" aria-hidden="true">✳</span> VIVANT<span class="wordmark-note">Une expérience végétale</span></a><div class="edition">ÉTUDE <span>002</span></div></header>
+    <section class="intro" aria-labelledby="title"><p class="eyebrow"><span></span> Laboratoire interactif</p><h1 id="title">Un cube.<br>De la <em>vie.</em></h1><p class="description">La nature suit votre geste.<br>Passez la souris sur la pierre<br>et regardez la nature s’installer.</p><div class="coverage"><span class="coverage-number" id="coverage">0<span>%</span></span><div><span>de surface végétalisée</span><div class="progress-track"><div id="coverage-bar"></div></div></div></div><p class="fine-print">Un petit terrain d’essai pour<br>une plus grande idée.</p></section>
+    <section class="viewport" id="viewport" aria-label="Cube 3D à végétaliser"><canvas id="canvas" tabindex="0" aria-label="Survolez le cube pour faire pousser la végétation. Faites glisser pour tourner. Les boutons permettent aussi de lancer une démonstration ou de tout recouvrir."></canvas><div class="loading" id="loading" role="status">Préparation du terrain…</div><div class="fluidity" title="Fréquence d’affichage mesurée dans cette fenêtre, hors onglet masqué."><span class="live-dot"></span><span id="fps">—</span><span>images / s</span></div><div class="gesture"><span aria-hidden="true">↔</span> <span id="gesture-text">Survolez pour faire pousser | Glissez pour tourner</span></div></section>
+    <nav class="controls" aria-label="Contrôler l’expérience"><button class="primary" id="demo" type="button"><span aria-hidden="true">↗</span> Voir pousser</button><button id="cover" type="button">Tout couvrir</button><span class="divider" aria-hidden="true"></span><button id="reset" type="button"><span aria-hidden="true">↺</span> Recommencer</button></nav>
+    <footer><span><span class="footer-dot"></span> FEUILLES, TIGES & FLEURS | TEMPS RÉEL</span><span>Prototype autonome <span class="footer-dash">/</span> Le bureau n’est pas chargé</span></footer>
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

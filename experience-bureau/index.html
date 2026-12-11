@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="Explorez le bureau végétal en 3D et découvrez ses quatre points d’intérêt.">
+  <title>Le bureau, en 3D | Paul Fourton</title>
+  <link rel="stylesheet" href="experience.css?v=parcours">
+  <script defer src="scene-config.js?v=20261119-ux1"></script>
+  <script defer src="experience.bundle.js?v=7"></script>
+</head>
+<body>
+  <a class="skip-link" href="#object-list">Choisir un objet</a>
+  <main class="experience" id="experience" aria-label="Bureau végétal interactif en 3D">
+    <div class="scene" id="scene">
+      <img class="scene-poster" id="scene-poster" src="poster.jpg" alt="Vue d’ensemble du bureau végétal : un écran entouré de plantes, de livres et d’objets créatifs." draggable="false">
+      <canvas id="scene-canvas" aria-label="Vue 3D du bureau. Utilisez les quatre boutons d’objets pour explorer la scène." tabindex="0"></canvas>
+      <div class="hotspots" id="hotspots" aria-label="Points d’intérêt du bureau"></div>
+      <div class="scene-shade" aria-hidden="true"></div>
+    </div>
+
+    <header class="experience-header">
+      <a class="back-link" href="../projets/prj-085122bb-5c9f-477f-a5e8-1754203ea9d5.html" target="_top" aria-label="Retour à la fiche Bureau végétal">Retour à la fiche</a>
+      <div class="heading"><h1>Le bureau en 3D</h1></div>
+      <button class="overview-button" id="overview-button" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Vue d’ensemble</span></button>
+    </header>
+
+    <div class="loading-card" id="loading-card" role="status" aria-live="polite">
+      
+      <p id="loading-title">Entrez dans le bureau</p>
+      <span id="loading-message">Préparation de la scène…</span>
+      <progress id="loading-progress" aria-label="Chargement de la scène 3D" max="100" value="0"></progress>
+    </div>
+
+    <div class="scene-hint" id="scene-hint"><span>Choisissez un point pour vous approcher.</span></div>
+
+    <nav class="object-nav" id="object-list" aria-label="Explorer les objets du bureau">
+      <p class="object-nav-label">Quatre objets à explorer</p>
+      <div class="object-buttons" id="object-buttons"></div>
+    </nav>
+
+    <aside class="project-panel" id="project-panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" hidden>
+      <div class="panel-top"><span class="eyebrow" id="panel-object" hidden>Point d’intérêt</span><button class="close-button" id="close-panel" aria-label="Fermer la présentation et revenir à la vue d’ensemble" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <span class="panel-number" id="panel-number" hidden aria-hidden="true">01</span>
+      <div class="panel-content"><h2 id="panel-title" tabindex="-1">Les objets du bureau</h2><p class="panel-description" id="panel-description">Choisissez un objet pour découvrir sa modélisation.</p><div class="panel-links" id="panel-links"></div><div class="empty-note" id="empty-note"><span aria-hidden="true">＋</span> Objets conçus sur Blender, visite intégrée avec assistance IA.</div></div>
+      <div class="panel-bottom"><span>Retour à l’ensemble</span><kbd>Échap</kbd></div>
+    </aside>
+    <p class="sr-only" id="scene-status" role="status" aria-live="polite"></p>
+    <noscript><div class="noscript-message">Activez JavaScript pour explorer le bureau en 3D. La vue d’ensemble reste visible.</div></noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Deep Star Maps 2020 — Ernie Wright (USRA).
+NASA/Goddard Space Flight Center Scientific Visualization Studio.
+Gaia DR2: ESA/Gaia/DPAC.
+Source: https://svs.gsfc.nasa.gov/4851/
+Original utilisé par la révision haute définition: https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/starmap_2020_8k.exr
+Usage: https://www.nasa.gov/nasa-brand-center/images-and-media/
+Ressource externe gratuite, distincte des créations de l’utilisateur.
+NASA autorise notamment l’usage sur des pages Web personnelles selon ses
+Media Usage Guidelines, avec attribution et sans suggérer un soutien de NASA.
+Adaptation haute définition : EXR 8K original conservé séparément ; JPEG
+8192 × 4096, exposition +0,25, qualité 96, échantillonné directement dans le
+navigateur. Version 2K précédente conservée dans les versions du prototype.
+Aucun logo ajouté.
+
+Révision fluide : WebP 4096 × 2048, qualité 94, dérivé du JPEG 8K par réduction
+avec filtre Lanczos. Les sources et les adaptations antérieures sont conservées.

@@ -1,0 +1,486 @@
+{
+  "version_format": 1,
+  "projects": [
+    {
+      "id": "prj-085122bb-5c9f-477f-a5e8-1754203ea9d5",
+      "title": "Bureau végétal — étude 3D",
+      "description": "Un bureau conçu sur Blender, présenté en rendus et dans une visite 3D intégrée avec l’assistance de l’IA.",
+      "process": "Le cadrage et les principaux volumes reprennent la photographie de référence fournie. Le bureau, les étagères, le fauteuil, les plantes et les accessoires sont des objets 3D éditables.\n\nLa nouvelle version reconstruit les feuilles avec des courbures, des nervures et des découpes ; les pots, les enceintes, l’appareil photo, les livres et la papeterie disposent de détails supplémentaires. Le fauteuil utilise une maille ajourée, et le panneau mural comporte des perforations traversantes.\n\nLe bois utilise Oak Veneer 01 — Jenelle van Heerden / Poly Haven — CC0. Les textures de plusieurs feuillages proviennent de Potted Plant 02 — Rico Cilliers / Poly Haven — CC0, réemployées sur la géométrie reconstruite. Powered by Poly Haven. Les autres matières sont procédurales ou dessinées localement. Deux petits extraits de la photographie apparaissent sur l’écran et l’affiche. Le rendu utilise Cycles.\n\nCette étude est réalisée avec assistance IA à partir d’une seule vue. Les dimensions et les parties invisibles restent estimées ; la reproduction parfaitement identique n’est pas revendiquée. L’auteur de la photographie de référence n’est pas renseigné.\n\nRévision 06 — les six références fournies guident la reconstruction de l’appareil photo et de son objectif, du stylo-plume noir et doré, du tapis de découpe vert quadrillé, du clavier mécanique compact, de la manette et du casque. Le petit vide-poche devant le clavier est remplacé par le tapis de découpe, avec des feuilles et le stylo. Les objets sont reconstruits en géométrie 3D ; les parties qui ne sont pas visibles sur les références restent estimées. Le bureau est rapproché du mur avec un jeu de cinq millimètres, et les objets voisins sont repositionnés pour éviter les chevauchements. Une souris sans fil est ajoutée à droite du clavier ; le cube possède six couleurs et de vraies cases séparées. La figurine blanche est remplacée par une figurine en tenue kaki et bleu ciel, reconstruite d’après les trois nouvelles vues.\n\nLa visite WebGL utilise un véritable modèle 3D avec éclairage précalculé pour conserver l’ambiance de la scène. Quatre points d’intérêt — manette, écran, clavier et appareil photo — déclenchent un déplacement animé de la caméra et un panneau de présentation. Ces panneaux restent vides et sont prêts à recevoir les textes et liens de l’utilisateur ; aucun récit de projet n’y est inventé. La scène Blender et la préparation de la visite ont été réalisées avec assistance IA. La présentation éditoriale demeure une proposition.",
+      "category": "autre",
+      "category_label": "Environnement 3D",
+      "documents": [
+        {
+          "id": "doc-b9d25790-8990-42a6-9266-afd9f57f16a6",
+          "src": "images/projets/doc-b9d25790-8990-42a6-9266-afd9f57f16a6.png",
+          "label": "Vue principale — révision 06 avec assistance IA, d’après les références fournies.",
+          "caption": "Vue principale — révision 06 avec assistance IA, d’après les références fournies.",
+          "kind": "image"
+        },
+        {
+          "id": "doc-ba2e33f6-fdd3-4568-8d42-d8c065611337",
+          "src": "images/projets/doc-ba2e33f6-fdd3-4568-8d42-d8c065611337.png",
+          "label": "Détail de la manette reconstruite en 3D.",
+          "caption": "Détail de la manette reconstruite en 3D.",
+          "kind": "image"
+        },
+        {
+          "id": "doc-6a82f5f8-257e-4f3e-bf43-bb53c6c36dbd",
+          "src": "images/projets/doc-6a82f5f8-257e-4f3e-bf43-bb53c6c36dbd.png",
+          "label": "Détail de l’appareil photo et de son objectif reconstruits en 3D.",
+          "caption": "Détail de l’appareil photo et de son objectif reconstruits en 3D.",
+          "kind": "image"
+        },
+        {
+          "id": "doc-c87168db-cc96-4c7a-9f11-52ee48861149",
+          "src": "images/projets/doc-c87168db-cc96-4c7a-9f11-52ee48861149.png",
+          "label": "Détail du casque reconstruit en 3D.",
+          "caption": "Détail du casque reconstruit en 3D.",
+          "kind": "image"
+        },
+        {
+          "id": "doc-726e7c5c-ebf9-4a84-a452-89a72718f797",
+          "src": "images/projets/doc-726e7c5c-ebf9-4a84-a452-89a72718f797.png",
+          "label": "Clavier, souris, tapis de découpe, feuilles et stylo-plume.",
+          "caption": "Clavier, souris, tapis de découpe, feuilles et stylo-plume.",
+          "kind": "image"
+        },
+        {
+          "id": "doc-c1e5b2dc-3b4a-40b6-99ce-70c0e76ec1da",
+          "src": "images/projets/doc-c1e5b2dc-3b4a-40b6-99ce-70c0e76ec1da.png",
+          "label": "Figurine reconstruite d’après les trois vues fournies.",
+          "caption": "Figurine reconstruite d’après les trois vues fournies.",
+          "kind": "image"
+        }
+      ],
+      "url": "projets/prj-085122bb-5c9f-477f-a5e8-1754203ea9d5.html",
+      "experience": {
+        "url": "experience-bureau/index.html",
+        "title": "Explorer le bureau en 3D"
+      },
+      "personal_role": "Conception sur Blender et intégration avec l’assistance de l’IA."
+    }
+  ],
+  "resources": [
+    {
+      "id": "doc-06e5d409-c74d-43ad-b4b1-0788b369a649",
+      "label": "Main tenant une ampoule jaune",
+      "category": "Objets et images",
+      "tags": [
+        "main",
+        "ampoule",
+        "jaune",
+        "trame"
+      ],
+      "src": "images/ressources/doc-06e5d409-c74d-43ad-b4b1-0788b369a649.png",
+      "width": 320,
+      "height": 332,
+      "alpha": true
+    },
+    {
+      "id": "doc-0e5ed640-6da1-41b1-8995-9e3b6a8f07e0",
+      "label": "Clap de cinéma",
+      "category": "Objets et images",
+      "tags": [
+        "cinéma",
+        "clap",
+        "noir et blanc"
+      ],
+      "src": "images/ressources/doc-0e5ed640-6da1-41b1-8995-9e3b6a8f07e0.png",
+      "width": 600,
+      "height": 600,
+      "alpha": true
+    },
+    {
+      "id": "doc-14a364b4-81af-4cda-a220-388593aca853",
+      "label": "Cadre photo instantanée avec ruban adhésif",
+      "category": "Papiers et cadres",
+      "tags": [
+        "cadre",
+        "photo instantanée",
+        "ruban adhésif"
+      ],
+      "src": "images/ressources/doc-14a364b4-81af-4cda-a220-388593aca853.png",
+      "width": 355,
+      "height": 422,
+      "alpha": true
+    },
+    {
+      "id": "doc-2616e947-6020-4437-9bce-90316f300971",
+      "label": "Papier kraft avec ruban adhésif jaune",
+      "category": "Papiers et cadres",
+      "tags": [
+        "papier",
+        "kraft",
+        "ruban adhésif"
+      ],
+      "src": "images/ressources/doc-2616e947-6020-4437-9bce-90316f300971.png",
+      "width": 736,
+      "height": 736,
+      "alpha": true
+    },
+    {
+      "id": "doc-321215b2-aacd-49c7-82db-5b69095241c5",
+      "label": "Flèche courbe",
+      "category": "Symboles et stickers",
+      "tags": [
+        "flèche",
+        "dessin",
+        "beige"
+      ],
+      "src": "images/ressources/doc-321215b2-aacd-49c7-82db-5b69095241c5.png",
+      "width": 607,
+      "height": 1080,
+      "alpha": true
+    },
+    {
+      "id": "doc-3838c5c6-9278-4446-b03e-62f852382fa2",
+      "label": "Mot creative en lettres découpées",
+      "category": "Mots et messages",
+      "tags": [
+        "creative",
+        "lettres découpées",
+        "collage"
+      ],
+      "src": "images/ressources/doc-3838c5c6-9278-4446-b03e-62f852382fa2.png",
+      "width": 736,
+      "height": 649,
+      "alpha": true
+    },
+    {
+      "id": "doc-38cdb7eb-dc0a-4f14-b160-7ef36feae8d4",
+      "label": "Feuille lignée avec ruban adhésif",
+      "category": "Papiers et cadres",
+      "tags": [
+        "papier",
+        "lignes",
+        "ruban adhésif"
+      ],
+      "src": "images/ressources/doc-38cdb7eb-dc0a-4f14-b160-7ef36feae8d4.png",
+      "width": 736,
+      "height": 736,
+      "alpha": true
+    },
+    {
+      "id": "doc-3cbbd53c-3c33-4f97-abf8-ed9450eea7ce",
+      "label": "Œil tramé",
+      "category": "Objets et images",
+      "tags": [
+        "œil",
+        "trame",
+        "collage"
+      ],
+      "src": "images/ressources/doc-3cbbd53c-3c33-4f97-abf8-ed9450eea7ce.png",
+      "width": 723,
+      "height": 723,
+      "alpha": true
+    },
+    {
+      "id": "doc-3edbd62d-d215-4aad-a9a0-ec199800e1ba",
+      "label": "Panneau triangulaire jaune avec graffitis",
+      "category": "Symboles et stickers",
+      "tags": [
+        "panneau",
+        "triangle",
+        "jaune",
+        "graffiti"
+      ],
+      "src": "images/ressources/doc-3edbd62d-d215-4aad-a9a0-ec199800e1ba.png",
+      "width": 736,
+      "height": 736,
+      "alpha": true
+    },
+    {
+      "id": "doc-425c46f5-3796-476a-8e49-9b561be3be86",
+      "label": "Fusée en feutrine rouge et blanche",
+      "category": "Écussons et textiles",
+      "tags": [
+        "fusée",
+        "feutrine",
+        "rouge",
+        "blanc"
+      ],
+      "src": "images/ressources/doc-425c46f5-3796-476a-8e49-9b561be3be86.png",
+      "width": 654,
+      "height": 1000,
+      "alpha": true
+    },
+    {
+      "id": "doc-4fc33921-8b05-47cc-b52a-4ab73b68ab05",
+      "label": "Pancarte en papier tenue par deux mains",
+      "category": "Papiers et cadres",
+      "tags": [
+        "pancarte",
+        "papier",
+        "mains",
+        "mégaphone",
+        "étoiles"
+      ],
+      "src": "images/ressources/doc-4fc33921-8b05-47cc-b52a-4ab73b68ab05.png",
+      "width": 607,
+      "height": 1080,
+      "alpha": true
+    },
+    {
+      "id": "doc-55609330-8c8f-41a6-951d-2f488ba68376",
+      "label": "Mégaphone et éclairs jaunes",
+      "category": "Symboles et stickers",
+      "tags": [
+        "mégaphone",
+        "éclairs",
+        "trame",
+        "jaune"
+      ],
+      "src": "images/ressources/doc-55609330-8c8f-41a6-951d-2f488ba68376.png",
+      "width": 607,
+      "height": 1080,
+      "alpha": true
+    },
+    {
+      "id": "doc-5d73d826-3256-4aa7-9f30-05a27dd7560a",
+      "label": "Main tenant un appareil photo",
+      "category": "Objets et images",
+      "tags": [
+        "photographie",
+        "main",
+        "appareil photo",
+        "trame"
+      ],
+      "src": "images/ressources/doc-5d73d826-3256-4aa7-9f30-05a27dd7560a.png",
+      "width": 736,
+      "height": 864,
+      "alpha": true
+    },
+    {
+      "id": "doc-5f458f95-4775-4b7f-84ef-141909c65533",
+      "label": "Trois éclairs rouges bordés de strass",
+      "category": "Symboles et stickers",
+      "tags": [
+        "éclairs",
+        "rouge",
+        "strass"
+      ],
+      "src": "images/ressources/doc-5f458f95-4775-4b7f-84ef-141909c65533.png",
+      "width": 735,
+      "height": 687,
+      "alpha": true
+    },
+    {
+      "id": "doc-6232d7d5-8976-4077-b309-19b0a6aa89ca",
+      "label": "Cassettes audio",
+      "category": "Objets et images",
+      "tags": [
+        "cassette",
+        "audio",
+        "trame",
+        "vintage"
+      ],
+      "src": "images/ressources/doc-6232d7d5-8976-4077-b309-19b0a6aa89ca.png",
+      "width": 490,
+      "height": 456,
+      "alpha": true
+    },
+    {
+      "id": "doc-661ca40c-a930-409f-b0d4-814ddb1a2a3c",
+      "label": "Collage d’étiquettes et code-barres",
+      "category": "Symboles et stickers",
+      "tags": [
+        "étiquette",
+        "code-barres",
+        "holographique",
+        "orange"
+      ],
+      "src": "images/ressources/doc-661ca40c-a930-409f-b0d4-814ddb1a2a3c.png",
+      "width": 712,
+      "height": 712,
+      "alpha": true
+    },
+    {
+      "id": "doc-6771e991-1756-4d3c-8857-d33727b54fd9",
+      "label": "Mot DESIGNER en lettres découpées",
+      "category": "Mots et messages",
+      "tags": [
+        "designer",
+        "lettres découpées",
+        "collage"
+      ],
+      "src": "images/ressources/doc-6771e991-1756-4d3c-8857-d33727b54fd9.png",
+      "width": 600,
+      "height": 600,
+      "alpha": true
+    },
+    {
+      "id": "doc-6b1eeffe-1ce1-4bbf-bc98-a0fb366fcf47",
+      "label": "Main pointant vers la droite",
+      "category": "Objets et images",
+      "tags": [
+        "main",
+        "direction",
+        "trame"
+      ],
+      "src": "images/ressources/doc-6b1eeffe-1ce1-4bbf-bc98-a0fb366fcf47.png",
+      "width": 736,
+      "height": 736,
+      "alpha": true
+    },
+    {
+      "id": "doc-7352aaf8-5ec9-40af-8fa7-cca3e6510541",
+      "label": "Sticker OMG!",
+      "category": "Mots et messages",
+      "tags": [
+        "OMG",
+        "bande dessinée",
+        "jaune",
+        "rouge"
+      ],
+      "src": "images/ressources/doc-7352aaf8-5ec9-40af-8fa7-cca3e6510541.png",
+      "width": 700,
+      "height": 700,
+      "alpha": true
+    },
+    {
+      "id": "doc-9792c063-82a7-4f11-800d-c324a1a05cd8",
+      "label": "Dos d’un appareil photo numérique Canon",
+      "category": "Objets et images",
+      "tags": [
+        "appareil photo",
+        "numérique",
+        "Canon"
+      ],
+      "src": "images/ressources/doc-9792c063-82a7-4f11-800d-c324a1a05cd8.png",
+      "width": 607,
+      "height": 1080,
+      "alpha": true
+    },
+    {
+      "id": "doc-97f1b727-0b98-47d8-9964-485b7bcfa1ca",
+      "label": "Note jaune avec punaise noire",
+      "category": "Papiers et cadres",
+      "tags": [
+        "note",
+        "papier",
+        "punaise",
+        "jaune"
+      ],
+      "src": "images/ressources/doc-97f1b727-0b98-47d8-9964-485b7bcfa1ca.png",
+      "width": 308,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "id": "doc-a544aefb-877f-49da-ad62-a5c8c823b3d8",
+      "label": "Punaise tramée",
+      "category": "Accessoires",
+      "tags": [
+        "punaise",
+        "trame",
+        "noir et blanc"
+      ],
+      "src": "images/ressources/doc-a544aefb-877f-49da-ad62-a5c8c823b3d8.png",
+      "width": 456,
+      "height": 547,
+      "alpha": true
+    },
+    {
+      "id": "doc-aef7d3ee-7121-4fd2-9434-58ee1ba807c0",
+      "label": "Sticker IT’S GAME DAY!",
+      "category": "Mots et messages",
+      "tags": [
+        "texte",
+        "game day",
+        "rouge",
+        "noir",
+        "blanc"
+      ],
+      "src": "images/ressources/doc-aef7d3ee-7121-4fd2-9434-58ee1ba807c0.png",
+      "width": 500,
+      "height": 500,
+      "alpha": true
+    },
+    {
+      "id": "doc-c1c171e7-0243-42e2-bbe0-352014b725f0",
+      "label": "Stylo noir",
+      "category": "Objets et images",
+      "tags": [
+        "stylo",
+        "écriture",
+        "noir et blanc"
+      ],
+      "src": "images/ressources/doc-c1c171e7-0243-42e2-bbe0-352014b725f0.png",
+      "width": 607,
+      "height": 1080,
+      "alpha": true
+    },
+    {
+      "id": "doc-ce1b6392-6b66-4444-b74c-3301c1eec034",
+      "label": "Double point d’exclamation",
+      "category": "Symboles et stickers",
+      "tags": [
+        "ponctuation",
+        "trame",
+        "noir et blanc"
+      ],
+      "src": "images/ressources/doc-ce1b6392-6b66-4444-b74c-3301c1eec034.png",
+      "width": 736,
+      "height": 920,
+      "alpha": true
+    },
+    {
+      "id": "doc-d2a5c20a-1ab3-4ae9-9b15-8bd47c1a89d4",
+      "label": "Sticker AI « ART » barré",
+      "category": "Mots et messages",
+      "tags": [
+        "AI",
+        "ART",
+        "panneau barré",
+        "rouge"
+      ],
+      "src": "images/ressources/doc-d2a5c20a-1ab3-4ae9-9b15-8bd47c1a89d4.png",
+      "width": 600,
+      "height": 600,
+      "alpha": true
+    },
+    {
+      "id": "doc-d79ff431-7fe8-4f9c-845e-caf3c5fc1923",
+      "label": "Écussons chiffres et étoile",
+      "category": "Écussons et textiles",
+      "tags": [
+        "écusson",
+        "chiffres",
+        "étoile",
+        "broderie"
+      ],
+      "src": "images/ressources/doc-d79ff431-7fe8-4f9c-845e-caf3c5fc1923.png",
+      "width": 720,
+      "height": 1080,
+      "alpha": true
+    },
+    {
+      "id": "doc-db0ab3b2-3632-4e01-b443-441952a60fad",
+      "label": "Punaise en bois",
+      "category": "Accessoires",
+      "tags": [
+        "punaise",
+        "bois"
+      ],
+      "src": "images/ressources/doc-db0ab3b2-3632-4e01-b443-441952a60fad.png",
+      "width": 736,
+      "height": 736,
+      "alpha": true
+    },
+    {
+      "id": "doc-dbcf3b5e-e348-44a8-9d1f-5900dbaaf427",
+      "label": "Carton brun déchiré",
+      "category": "Papiers et cadres",
+      "tags": [
+        "carton",
+        "brun",
+        "déchirure",
+        "texture"
+      ],
+      "src": "images/ressources/doc-dbcf3b5e-e348-44a8-9d1f-5900dbaaf427.png",
+      "width": 736,
+      "height": 979,
+      "alpha": true
+    }
+  ]
+}

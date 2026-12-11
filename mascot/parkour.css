@@ -1,0 +1,48 @@
+.parkour-mascot {
+  --mascot-scale: 0.2212766;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+  contain: layout style;
+}
+
+.parkour-mascot > svg {
+  position: absolute;
+  left: calc(-125px * var(--mascot-scale));
+  top: calc(-270px * var(--mascot-scale));
+  width: calc(250px * var(--mascot-scale));
+  height: calc(470px * var(--mascot-scale));
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / .55));
+}
+
+.mascot-motion-lines { pointer-events: none; }
+
+.parkour-mascot[hidden],
+.menu-open .parkour-mascot,
+.modal-open .parkour-mascot {
+  display: none;
+}
+
+.mascot-toggle {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mascot-toggle:hover { color: var(--paper); }
+.mascot-toggle:focus-visible { outline: 2px solid var(--acid); outline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .parkour-mascot { will-change: auto; }
+}

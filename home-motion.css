@@ -1,0 +1,68 @@
+body[data-page=home] > .site-header { position: fixed; }
+body[data-page] > .site-header {
+  min-height: var(--header-height);
+}
+body:is([data-page=work],[data-page=contact]) > .site-header {
+  position: fixed;
+  inset: 0 0 auto;
+}
+body:is([data-page=work],[data-page=contact]) > main { padding-top: var(--header-height); }
+body[data-page]:not([data-page=case]) main [id] { scroll-margin-top: 66px; }
+body[data-page=home] .presentation { padding-block: 24px 36px; }
+body[data-page=home] .intro-editorial { padding-bottom: 28px; }
+.presentation .presentation-frame { aspect-ratio: 1266 / 722; }
+.presentation-frame > .youtube-link {
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
+  height: 100%;
+}
+.presentation-frame > .youtube-link > * { grid-area: 1 / 1; }
+.presentation-frame > .youtube-link img { filter: none; object-fit: contain; }
+.presentation-frame > .youtube-link:hover img { filter: none; transform: none; }
+.presentation-frame .youtube-link .play-button {
+  position: static;
+  transform: none;
+  margin: 0;
+}
+.presentation-frame > .youtube-link:focus-visible { outline-offset: -5px; }
+.ticker[data-home-ticker] {
+  position: relative;
+  --band-text: var(--ink);
+  padding-block: 30px 54px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.ticker-window { overflow: hidden; }
+.ticker[data-home-ticker] .ticker-track {
+  width: max-content;
+  display: flex;
+  gap: 0;
+
+}
+.ticker[data-home-ticker] :is(span,i) { color: inherit; }
+body[data-page=home] .cta-section { border-radius: 0; }
+body[data-page=home] .site-footer .footer-top { border-bottom: 0; }
+.ticker-group {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  padding-inline-end: clamp(20px, 3vw, 44px);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker[data-home-ticker] { view-timeline-name: --home-ticker; }
+    .ticker[data-home-ticker] .ticker-track {
+
+
+    }
+  }
+}
+@keyframes home-ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion:reduce) {
+  .ticker[data-home-ticker] { padding: 24px var(--pad); }
+  .ticker[data-home-ticker] .ticker-track { width: auto; }
+  .ticker-group { flex-wrap: wrap; padding: 0; }
+  .ticker-group[aria-hidden] { display: none; }
+}

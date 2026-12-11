@@ -1,0 +1,161 @@
+:root {
+  --paper: #f5f5f5;
+  --accent: #f69ba3;
+  --project-ground: #272d25;
+  --project-muted: #c2c8ba;
+  --light-accent: #42543a;
+}
+
+::selection { color: var(--ink); background: var(--accent); }
+.hero-name .name-dot { color: var(--accent); }
+.hero-portrait img { filter: saturate(.62) brightness(.8); }
+.intro-editorial .eyebrow { color: var(--light-accent); }
+.about-intro:has(h2)::before { content: none; }
+.cta-section h2 { max-width: 15ch; text-wrap: balance; }
+
+.project-showcase {
+  background: var(--project-ground);
+  color: var(--paper);
+  padding-block: clamp(52px, 7vw, 104px);
+}
+body[data-page=home] .featured[data-scroll-band] + .project-showcase {
+  padding-top: clamp(52px, 7vw, 104px);
+}
+.project-showcase-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-bottom: clamp(20px, 3vw, 42px);
+}
+.project-showcase-head h2 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 78px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+.project-slide-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.project-slide-controls[hidden] { display: none; }
+.project-slide-count {
+  margin-inline-end: 8px;
+  color: var(--project-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.project-slide-controls button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--accent);
+  border-radius:0;
+  color: var(--accent);
+
+}
+.project-slide-controls button:disabled { opacity: .36; }
+.project-slide-controls button:enabled:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.project-slides {
+  --slide-width: min(72vw, 1080px);
+  --slide-gap: clamp(20px, 3vw, 52px);
+  position: relative;
+  display: flex;
+  gap: var(--slide-gap);
+  margin-inline: calc(-1 * var(--pad));
+  padding: 6px 0 18px var(--pad);
+  scroll-padding-inline-start: var(--pad);
+  scroll-snap-type: x mandatory;
+
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #747f69 var(--project-ground);
+}
+.project-slides::after {
+  content: "";
+  flex: 0 0 max(0px, calc(100% - var(--slide-width) - var(--slide-gap)));
+}
+.project-slides:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.project-slides.is-dragging { scroll-snap-type: none; }
+.project-slides.is-dragging,
+.project-slides.is-dragging * { cursor: grabbing; user-select: none; }
+@media (pointer: fine) { .project-slide-image { cursor: grab; } }
+.project-slide-card {
+  flex: 0 0 var(--slide-width);
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-margin-top: 82px;
+}
+.project-slide-image {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  aspect-ratio: 2.05;
+  overflow: hidden;
+}
+.project-slide-image:focus-visible { outline-offset: -2px; }
+.project-slide-image img,
+.project-slide-image canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.project-slide-image img { object-fit: cover; }
+.project-slide-image canvas { visibility: hidden; pointer-events: none; }
+.project-slide-image.has-curved-cover img { opacity: 0; }
+.project-slide-image.has-curved-cover canvas { visibility: visible; }
+.project-slide-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: 12px 24px;
+  margin-top: 14px;
+}
+.project-slide-copy h3 {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 3.8vw, 56px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.06;
+}
+.project-slide-copy h3 a:hover { color: var(--accent); }
+.project-slide-copy h3 svg {
+  vertical-align: .14em;
+  margin-inline-start: .2em;
+  color: var(--accent);
+}
+.project-slide-copy p {
+  max-width: 42ch;
+  margin: 2px 0 0;
+  color: var(--project-muted);
+  font-size: clamp(14px, 1.15vw, 17px);
+}
+.project-slide-copy .project-slide-kind,
+.project-slide-copy .project-slide-meta { font-size: 13px; }
+.project-slide-copy .project-slide-meta { margin-top: 10px; }
+
+.case-lightbox-close { z-index: 1; }
+
+@media (max-width: 700px) {
+  .project-slides { --slide-width: 83vw; --slide-gap: 14px; }
+  .project-slide-image { aspect-ratio: 1.66; }
+  .project-slide-copy { grid-template-columns: 1fr; }
+  .project-slide-controls button { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-slide-image.has-curved-cover img { opacity: 1; }
+  .project-slide-image.has-curved-cover canvas { visibility: hidden; }
+}

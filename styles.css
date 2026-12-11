@@ -1,17 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
 
 :root {
   --ink: #0b0b0c;
   --ink-soft: #151517;
-  --paper: #f2f0e9;
+  --paper: #f5f5f5;
   --white: #ffffff;
   --muted: #a4a39e;
   --line: rgba(255, 255, 255, 0.16);
   --acid: #9a7cff;
   --violet: #7857ff;
   --orange: #9a7cff;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+  --serif: Arial, sans-serif;
+  --sans: system-ui, Arial, sans-serif;
   --pad: clamp(1.25rem, 4vw, 4.5rem);
   --header-height: 88px;
 }
@@ -23,7 +22,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+
   background: var(--ink);
 }
 
@@ -31,9 +30,7 @@ body {
   min-width: 320px;
   overflow-x: hidden;
   color: var(--paper);
-  background:
-    radial-gradient(circle at 72% 5%, rgba(120, 87, 255, 0.12), transparent 25rem),
-    var(--ink);
+  background:var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -68,15 +65,17 @@ button {
 
 .cursor-glow {
   position: fixed;
+  top: 0;
+  left: 0;
   z-index: 0;
   width: 18rem;
   height: 18rem;
-  border-radius: 50%;
+  border-radius:0;
   pointer-events: none;
   opacity: 0.035;
-  background: radial-gradient(circle, rgba(120, 87, 255, 0.85), transparent 66%);
+  background:var(--ink);
   transform: translate(-50%, -50%);
-  transition: opacity 0.3s ease;
+
 }
 
 .section-shell {
@@ -110,12 +109,12 @@ button {
   width: 2.2rem;
   height: 2.2rem;
   place-items: center;
-  border-radius: 50%;
+  border-radius:0;
   color: var(--ink);
   background: var(--acid);
   font-size: 0.72rem;
   font-weight: 700;
-  transition: transform 0.35s ease;
+
 }
 
 .brand:hover .brand-mark {
@@ -142,7 +141,7 @@ button {
 }
 
 .brand-logo.is-missing {
-  border-radius: 50%;
+  border-radius:0;
   background: var(--acid);
 }
 
@@ -181,7 +180,7 @@ button {
   background: var(--acid);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.3s ease;
+
 }
 
 .main-nav > a:hover,
@@ -201,9 +200,9 @@ button {
   gap: 1.5rem;
   padding: 0.85rem 1.2rem;
   border: 1px solid var(--line);
-  border-radius: 100px;
+  border-radius:0;
   font-size: 0.78rem;
-  transition: color 0.3s ease, background 0.3s ease;
+
 }
 
 .nav-cta:hover {
@@ -218,7 +217,7 @@ button {
   place-content: center;
   gap: 6px;
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius:0;
   background: transparent;
 }
 
@@ -227,7 +226,7 @@ button {
   width: 1rem;
   height: 1px;
   background: var(--paper);
-  transition: transform 0.3s ease;
+
 }
 
 .hero {
@@ -262,7 +261,7 @@ button {
   position: relative;
   width: 0.55rem;
   height: 0.55rem;
-  border-radius: 50%;
+  border-radius:0;
   background: var(--acid);
 }
 
@@ -272,7 +271,7 @@ button {
   border: 1px solid var(--acid);
   border-radius: inherit;
   content: "";
-  animation: pulse 2s infinite;
+
 }
 
 .hero-title {
@@ -326,10 +325,10 @@ button {
   justify-content: center;
   gap: 2.5rem;
   padding: 0.9rem 1.4rem;
-  border-radius: 100px;
+  border-radius:0;
   font-size: 0.82rem;
   font-weight: 600;
-  transition: transform 0.25s ease, color 0.3s ease, background 0.3s ease;
+
 }
 
 .button-primary {
@@ -371,7 +370,7 @@ button {
 }
 
 .text-link span {
-  transition: transform 0.3s ease;
+
 }
 
 .text-link:hover span {
@@ -456,7 +455,7 @@ button {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: var(--ink-soft);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.36);
+
   transform: rotate(-1.2deg) translateZ(0);
 }
 
@@ -505,7 +504,7 @@ button {
   line-height: 1.15;
   text-align: center;
   text-transform: uppercase;
-  backdrop-filter: blur(14px);
+
 }
 
 .tag-top {
@@ -541,7 +540,7 @@ button {
   align-items: center;
   gap: 2rem;
   padding: 1rem 0;
-  animation: ticker 25s linear infinite;
+
 }
 
 .ticker span {
@@ -566,7 +565,7 @@ button {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #050506;
-  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.36);
+
 }
 
 .presentation-frame video,
@@ -675,13 +674,13 @@ button {
   height: 4.4rem;
   place-items: center;
   border: 1px solid rgba(11, 11, 12, 0.16);
-  border-radius: 50%;
+  border-radius:0;
   color: var(--ink);
   background: var(--acid);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+
   font-size: 1.35rem;
   transform: translateY(-50%);
-  transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+
 }
 
 .carousel-prev {
@@ -710,7 +709,7 @@ button {
 .carousel-track {
   display: flex;
   gap: clamp(1rem, 2vw, 2rem);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
 }
 
 .project-slide {
@@ -731,7 +730,7 @@ button {
   place-items: center;
   color: var(--ink);
   background: var(--ink-soft);
-  transition: border-radius 0.45s ease;
+
 }
 
 .project-slide-wide .project-media {
@@ -798,12 +797,12 @@ button {
   width: 4.6rem;
   height: 4.6rem;
   place-items: center;
-  border-radius: 50%;
+  border-radius:0;
   color: var(--paper);
   background: var(--ink);
   font-size: 0.85rem;
   text-indent: 0.18em;
-  transition: transform 0.35s ease, color 0.35s ease, background 0.35s ease;
+
 }
 
 .project-media:hover .play-button,
@@ -902,12 +901,11 @@ button {
 }
 
 .before-after {
-  --position: 50%;
   position: relative;
   overflow: hidden;
   background: var(--ink);
-  box-shadow: 0 24px 70px rgba(11, 11, 12, 0.18);
-  touch-action: none;
+
+  touch-action: pan-y;
   user-select: none;
 }
 
@@ -915,6 +913,7 @@ button {
   position: relative;
   width: 100%;
   height: 100%;
+  contain: paint;
 }
 
 .before-after-image {
@@ -931,8 +930,16 @@ button {
   inset: 0;
   width: 100%;
   overflow: hidden;
-  clip-path: inset(0 calc(100% - var(--position)) 0 0);
-  will-change: clip-path;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.before-after-overlay .before-after-image {
+  transform: translate3d(50%, 0, 0);
+}
+
+.before-after.is-dragging .before-after-overlay,
+.before-after.is-dragging .before-after-overlay .before-after-image {
+  will-change: transform;
 }
 
 .before-after-label {
@@ -941,10 +948,9 @@ button {
   top: 1rem;
   padding: 0.45rem 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 100px;
+  border-radius:0;
   color: var(--paper);
   background: rgba(11, 11, 12, 0.58);
-  backdrop-filter: blur(12px);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -964,7 +970,7 @@ button {
   z-index: 4;
   top: 0;
   bottom: 0;
-  left: var(--position);
+  left: 50%;
   width: 3.2rem;
   border: 0;
   outline: 0;
@@ -981,7 +987,7 @@ button {
   width: 2px;
   content: "";
   background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+
   transform: translateX(-50%);
 }
 
@@ -994,9 +1000,9 @@ button {
   height: 3.2rem;
   place-items: center;
   border: 2px solid rgba(255, 255, 255, 0.9);
-  border-radius: 50%;
+  border-radius:0;
   background: rgba(11, 11, 12, 0.72);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+
   transform: translate(-50%, -50%);
 }
 
@@ -1008,7 +1014,7 @@ button {
   width: 0.48rem;
   height: 0.48rem;
   border-top: 2px solid var(--paper);
-  border-left: 2px solid var(--paper);
+
   content: "";
 }
 
@@ -1053,7 +1059,7 @@ button {
 }
 
 .stat + .stat {
-  border-left: 1px solid rgba(11, 11, 12, 0.2);
+
   padding-left: 2rem;
 }
 
@@ -1085,7 +1091,7 @@ button {
   gap: 2rem;
   padding: clamp(1.7rem, 3vw, 2.7rem) 0;
   border-bottom: 1px solid var(--line);
-  transition: padding 0.35s ease, color 0.35s ease, background 0.35s ease;
+
 }
 
 .service-item > span {
@@ -1109,7 +1115,7 @@ button {
 .service-item i {
   font-size: 1.5rem;
   font-style: normal;
-  transition: transform 0.3s ease;
+
 }
 
 .service-item:hover {
@@ -1166,14 +1172,14 @@ button {
   width: min(72vw, 900px);
   aspect-ratio: 1;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
+  border-radius:0;
 }
 
 .cta-orb::before,
 .cta-orb::after {
   position: absolute;
   border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 50%;
+  border-radius:0;
   content: "";
 }
 
@@ -1207,17 +1213,42 @@ button {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 1.5rem;
 }
 
 .footer-links a {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.35rem;
   font-size: 0.75rem;
-  transition: color 0.3s ease;
+
 }
 
 .footer-links a:hover {
   color: var(--acid);
+}
+
+.social-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.social-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.footer-links a:focus-visible,
+.social-strip a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--acid);
+  outline-offset: 4px;
 }
 
 .footer-bottom {
@@ -1277,10 +1308,8 @@ button {
   border-radius: inherit;
   content: "";
   pointer-events: none;
-  background:
-    linear-gradient(180deg, var(--ink) 0%, transparent 24%, transparent 76%, var(--ink) 100%),
-    radial-gradient(ellipse at center, transparent 48%, rgba(11, 11, 12, 0.72) 100%);
-  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.85);
+  background:var(--ink);
+
 }
 
 .page-hero-video video,
@@ -1337,11 +1366,11 @@ button {
   gap: 1rem;
   padding: 0.75rem 1.15rem;
   border: 1px solid var(--line);
-  border-radius: 100px;
+  border-radius:0;
   color: var(--muted);
   background: transparent;
   font-size: 0.74rem;
-  transition: color 0.3s ease, background 0.3s ease;
+
 }
 
 .filter-button span {
@@ -1386,7 +1415,7 @@ button {
   place-items: center;
   color: var(--ink);
   background: var(--ink-soft);
-  transition: border-radius 0.4s ease, transform 0.5s ease;
+
 }
 
 .work-card:nth-child(even) {
@@ -1407,7 +1436,7 @@ button {
     linear-gradient(135deg, transparent 49.8%, rgba(11, 11, 12, 0.12) 50%, transparent 50.2%),
     linear-gradient(45deg, transparent 49.8%, rgba(11, 11, 12, 0.12) 50%, transparent 50.2%),
     var(--white);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+
   transform: translateX(-50%);
 }
 
@@ -1465,7 +1494,7 @@ button {
   place-items: center;
   padding: 2rem;
   opacity: 0;
-  transition: opacity 0.35s ease, visibility 0.35s ease;
+
 }
 
 .project-modal.is-open {
@@ -1477,7 +1506,7 @@ button {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(15px);
+
 }
 
 .modal-content {
@@ -1574,7 +1603,7 @@ button {
   width: 2.8rem;
   height: 2.8rem;
   place-items: center;
-  border-radius: 50%;
+  border-radius:0;
   color: var(--paper);
   background: var(--ink);
   font-size: 1.4rem;
@@ -1644,7 +1673,7 @@ button {
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.16), transparent 48%),
     #d3ccc3;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+
 }
 
 .contact-form {
@@ -1689,7 +1718,7 @@ button {
   background: transparent;
   font-size: 0.85rem;
   resize: vertical;
-  transition: border-color 0.3s ease;
+
 }
 
 .form-row input:focus,
@@ -1765,11 +1794,13 @@ button {
 
 .social-strip a {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   padding: 1.5rem 1.5rem 1.5rem 0;
   border-top: 1px solid var(--line);
   font-size: clamp(1.2rem, 2vw, 2rem);
-  transition: color 0.3s ease, padding 0.3s ease;
+
 }
 
 .social-strip a:hover {
@@ -1777,11 +1808,16 @@ button {
   color: var(--acid);
 }
 
+.social-strip .social-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
 /* Animations */
 .reveal {
   opacity: 0;
   transform: translateY(35px);
-  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+
 }
 
 .reveal.is-visible {
@@ -1863,7 +1899,7 @@ button {
     padding: var(--pad);
     opacity: 0;
     background: var(--ink);
-    transition: opacity 0.35s ease, visibility 0.35s ease;
+
   }
 
   .menu-open .main-nav {
@@ -2052,7 +2088,7 @@ button {
   }
 
   .stat + .stat {
-    border-left: 0;
+
     padding-left: 0;
   }
 
@@ -2170,10 +2206,10 @@ button {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+
+
+
+
   }
 
   .reveal {

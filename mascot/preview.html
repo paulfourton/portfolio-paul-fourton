@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio local — personnage de Paul</title>
+  <style>
+    :root { color-scheme: dark; --paper: #f2f0e9; --muted: #b2afa9; --line: #38353f; --accent: #b49bff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141316; color: var(--paper); font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 1540px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 6px; font-size: clamp(23px, 3vw, 34px); letter-spacing: -.04em; }
+    p { margin: 6px 0; color: var(--muted); }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 20px; }
+    .field { display: grid; gap: 5px; font-size: 13px; }
+    button, input, select { min-height: 40px; border: 1px solid #59535f; border-radius: 8px; background: #242127; color: var(--paper); padding: 8px 12px; font: inherit; }
+    button { cursor: pointer; }
+    button:hover { background: #36303f; }
+    button:disabled { opacity: .5; cursor: wait; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    input { width: 105px; }
+    .scenes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .frame-wrap { max-width: 100%; overflow: auto; margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; background: #09090a; }
+    iframe { display: block; width: 1280px; height: 720px; border: 0; background: #0b0b0c; }
+    .note { font-size: 12px; margin-top: 9px; }
+    .diagnostics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 20px; }
+    .panel { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #1c1a20; }
+    h2 { margin: 0 0 10px; font-size: 16px; }
+    pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.65 ui-monospace, monospace; color: #d6d0de; }
+    .test-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    #test-button { border-color: #8069b4; }
+    #status { min-height: 24px; margin-top: 12px; }
+    @media (max-width: 680px) { main { padding: 16px; } .diagnostics { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Studio du personnage</h1>
+    <p>La vraie page du portfolio, dans un cadre de test. Les contrôles ci-dessous appartiennent uniquement à ce studio local.</p>
+    <p><a href="../index.html">Ouvrir le portfolio</a> | <a href="../images/mascot/paul-poses.svg" target="_blank" rel="noopener">Voir la planche des poses</a></p>
+
+    <div class="toolbar" aria-label="Commandes de prévisualisation">
+      <label class="field" for="viewport-width">Largeur de test
+        <select id="viewport-width">
+          <option value="1280">Ordinateur — 1280 px</option>
+          <option value="820">Tablette — 820 px</option>
+          <option value="390">Téléphone — 390 px</option>
+          <option value="320">Petit téléphone — 320 px</option>
+        </select>
+      </label>
+      <label class="field" for="scroll-percent">Position dans la page (%)
+        <input id="scroll-percent" type="number" min="0" max="100" step="1" value="0" inputmode="decimal">
+      </label>
+      <button type="button" id="seek-button" data-needs-ready>Déplacer</button>
+      <div class="scenes" role="group" aria-label="Étapes du parcours">
+        <button type="button" data-scene="start" data-needs-ready>Départ</button>
+        <button type="button" data-scene="launch" data-needs-ready>Élan</button>
+        <button type="button" data-scene="fall" data-needs-ready>Chute</button>
+        <button type="button" data-scene="landing" data-needs-ready>Amorti</button>
+        <button type="button" data-scene="text" data-needs-ready>Texte</button>
+        <button type="button" data-scene="hang" data-needs-ready>Suspension</button>
+        <button type="button" data-scene="flip" data-needs-ready>Salto</button>
+        <button type="button" data-scene="end" data-needs-ready>Arrivée</button>
+      </div>
+      <button type="button" id="refresh-button" data-needs-ready>Actualiser les mesures</button>
+    </div>
+
+    <div id="status" role="status" aria-live="polite">Chargement du portfolio…</div>
+    <div class="frame-wrap" aria-label="Cadre du portfolio, défilement horizontal disponible">
+      <iframe id="portfolio-frame" src="../?mascot-debug=1" title="Portfolio de Paul avec le personnage animé" width="1280" height="720"></iframe>
+    </div>
+    <p class="note">Le cadre mesure toujours 720 px de haut. Si sa largeur dépasse celle de la fenêtre, faites défiler le cadre horizontalement. Les petits écrans utilisent aussi le parcours animé ; le réglage système de réduction des animations conserve une pose fixe.</p>
+
+    <div class="diagnostics">
+      <section class="panel" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">État du personnage</h2>
+        <pre id="diagnostics" aria-live="polite">En attente du personnage.</pre>
+      </section>
+      <section class="panel" aria-labelledby="performance-title">
+        <h2 id="performance-title">Comparaison de fluidité</h2>
+        <div class="test-actions">
+          <button type="button" id="test-button" data-needs-ready>Tester les performances</button>
+          <button type="button" id="cancel-button" hidden>Annuler le test</button>
+        </div>
+        <p class="note">Un passage de préparation charge les images et termine les apparitions, puis deux passages identiques de 120 images comparent le personnage affiché et masqué. La préférence et la position initiales sont restaurées.</p>
+        <p class="note">Les intervalles mesurent la cadence de ce navigateur. Les temps de calcul mesurent uniquement le programme du personnage ; ils ne mesurent ni le dessin complet ni le coût de la vidéo.</p>
+        <pre id="test-results" aria-live="polite">Aucun test lancé.</pre>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    const frame = document.querySelector('#portfolio-frame');
+    const status = document.querySelector('#status');
+    const diagnostics = document.querySelector('#diagnostics');
+    const results = document.querySelector('#test-results');
+    const widthSelect = document.querySelector('#viewport-width');
+    const percentInput = document.querySelector('#scroll-percent');
+    const cancelButton = document.querySelector('#cancel-button');
+    const readyControls = [...document.querySelectorAll('[data-needs-ready]')];
+    const preferenceKey = 'paul-mascot-hidden-v1';
+    let ready = false;
+    let testing = false;
+    let cancelled = false;
+    let loadVersion = 0;
+    let refreshTimer = 0;
+    let observedWindow = null;
+    const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const nextFrame = () => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        cancelAnimationFrame(id);
+        reject(new Error('Le navigateur ne rafraîchit pas cet onglet. Gardez le studio visible puis relancez le test.'));
+      }, 1500);
+      const id = requestAnimationFrame((time) => { clearTimeout(timer); resolve(time); });
+    });
+    const numeric = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+    const round = (value, places = 3) => Number(numeric(value).toFixed(places));
+
+    function context() {
+      const win = frame.contentWindow;
+      const doc = frame.contentDocument;
+      const host = doc?.querySelector('.parkour-mascot');
+      const live = win?.__paulParkour?.snapshot?.();
+      let dataset = {};
+      let route = [];
+      try { dataset = JSON.parse(host?.dataset.diagnostics || '{}'); } catch {}
+      try { route = JSON.parse(host?.dataset.route || '[]'); } catch {}
+      const info = live || dataset;
+      if (live?.route) route = live.route;
+      return { win, doc, host, info, route };
+    }
+
+    function maxScroll(ctx) {
+      return Math.max(0, ctx.doc.documentElement.scrollHeight - ctx.win.innerHeight);
+    }
+
+    function controls() {
+      readyControls.forEach((button) => { button.disabled = !ready || testing; });
+      widthSelect.disabled = testing;
+      percentInput.disabled = testing;
+      cancelButton.hidden = !testing;
+    }
+
+    function updateDiagnostics() {
+      if (testing) return;
+      let ctx;
+      try { ctx = context(); } catch { return; }
+      if (!ctx.host) {
+        diagnostics.textContent = 'Le personnage n’est pas encore disponible sur cette page.';
+        return;
+      }
+      const maximum = maxScroll(ctx);
+      percentInput.value = String(round(maximum ? ctx.win.scrollY / maximum * 100 : 0, 1));
+      const state = ctx.info;
+      const mode = state.mode || ctx.host.dataset.mode || 'initialisation';
+      diagnostics.textContent = [
+        `Format : ${ctx.win.innerWidth} × ${ctx.win.innerHeight} px`,
+        `Mode : ${mode}${state.reducedMotion ? ' — réduction des animations' : ''}`,
+        `Affichage : ${state.disabled ? 'masqué par préférence' : state.blocked ? 'suspendu pendant une interaction' : ctx.host.hidden ? 'hors du cadre' : 'visible'}`,
+        `Appuis : ${ctx.route.length}`,
+        `Segment : ${ctx.host.dataset.segment ?? '—'} | progression : ${ctx.host.dataset.progress ?? '—'}`,
+        `Action : ${ctx.host.dataset.action || 'repos'}`,
+        `Calculs : ${numeric(state.renders)}`,
+        `Temps moyen / calcul : ${round(state.meanWorkMs)} ms`,
+        `Temps maximal / calcul : ${round(state.maxWorkMs)} ms`,
+        `Prochaine image programmée : ${state.rafPending ? 'oui' : 'non'}`,
+      ].join('\n');
+    }
+
+    function afterChange() {
+      clearTimeout(refreshTimer);
+      setTimeout(updateDiagnostics, 100);
+      refreshTimer = setTimeout(updateDiagnostics, 1100);
+    }
+
+    function frameScrolled() {
+      if (testing) return;
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(updateDiagnostics, 180);
+    }
+
+    function seek(top) {
+      const ctx = context();
+      ctx.win.scrollTo({ top: Math.min(maxScroll(ctx), Math.max(0, numeric(top))), behavior: 'instant' });
+      afterChange();
+    }
+
+    document.querySelector('#seek-button').addEventListener('click', () => {
+      const ctx = context();
+      const percent = Math.min(100, Math.max(0, numeric(percentInput.value)));
+      seek(maxScroll(ctx) * percent / 100);
+      status.textContent = `Position demandée : ${round(percent, 1)} %.`;
+    });
+    percentInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && ready && !testing) document.querySelector('#seek-button').click();
+    });
+    document.querySelectorAll('[data-scene]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const ctx = context();
+        const route = ctx.route;
+        if (!route.length) {
+          seek(button.dataset.scene === 'end' ? maxScroll(ctx) : 0);
+          status.textContent = 'Le personnage est masqué par préférence. La commande en bas du portfolio permet de le réafficher ; le test l’activera temporairement.';
+          return;
+        }
+        const positions = {
+          start: route[0].scroll,
+          launch: route.length > 1 ? route[0].scroll + (route[1].scroll - route[0].scroll) * .08 : 0,
+          fall: route.length > 1 ? (route[0].scroll + route[1].scroll) / 2 : 0,
+          landing: route.length > 1 ? route[0].scroll + (route[1].scroll - route[0].scroll) * .94 : 0,
+          text: route[Math.min(2, route.length - 1)].scroll,
+          hang: (route.find((point) => point.rest === 'hang') || route[Math.min(4, route.length - 1)]).scroll,
+          end: maxScroll(ctx),
+        };
+        const flipIndex = route.findIndex((point) => point.move === 'vault');
+        positions.flip = flipIndex > 0 ? route[flipIndex - 1].scroll + (route[flipIndex].scroll - route[flipIndex - 1].scroll) * .5 : positions.fall;
+        seek(positions[button.dataset.scene]);
+        status.textContent = `Étape affichée : ${button.textContent.toLowerCase()}.`;
+      });
+    });
+    widthSelect.addEventListener('change', () => {
+      frame.style.width = `${widthSelect.value}px`;
+      frame.setAttribute('width', widthSelect.value);
+      status.textContent = `Largeur du cadre : ${widthSelect.value} px.`;
+      afterChange();
+    });
+    document.querySelector('#refresh-button').addEventListener('click', updateDiagnostics);
+
+    function quantile(values, fraction) {
+      const sorted = [...values].sort((a, b) => a - b);
+      const index = (sorted.length - 1) * fraction;
+      const low = Math.floor(index);
+      return sorted[low] + (sorted[Math.ceil(index)] - sorted[low]) * (index - low);
+    }
+
+    async function setDisabled(disabled, doc) {
+      if (frame.contentDocument !== doc) throw new Error('La page du cadre a changé pendant le test.');
+      const ctx = context();
+      const current = typeof ctx.info.disabled === 'boolean'
+        ? ctx.info.disabled
+        : doc.querySelector('.mascot-toggle')?.getAttribute('aria-pressed') === 'false';
+      if (current !== disabled) {
+        const toggle = doc.querySelector('.mascot-toggle');
+        if (!toggle) throw new Error('Commande d’affichage du personnage introuvable.');
+        toggle.click();
+      }
+      await nextFrame();
+    }
+
+    async function trace(disabled, originalDocument) {
+      await setDisabled(disabled, originalDocument);
+      const ctx = context();
+      ctx.win.scrollTo({ top: 0, behavior: 'instant' });
+      await delay(1000);
+      if (cancelled) throw new Error('Test annulé.');
+      const before = context().info;
+      const intervals = [];
+      const maximum = maxScroll(ctx);
+      let previous = await nextFrame();
+      for (let i = 0; i < 120; i++) {
+        if (cancelled) throw new Error('Test annulé.');
+        if (frame.contentDocument !== originalDocument) throw new Error('La page du cadre a changé pendant le test.');
+        const t = i / 119;
+        const progress = t <= .5 ? t * 2 : (1 - t) * 2;
+        ctx.win.scrollTo({ top: maximum * progress, behavior: 'instant' });
+        const now = await nextFrame();
+        intervals.push(now - previous);
+        previous = now;
+      }
+      const after = context().info;
+      const callbacks = Math.max(0, numeric(after.renders) - numeric(before.renders));
+      const work = Math.max(0, numeric(after.totalWorkMs) - numeric(before.totalWorkMs));
+      return {
+        medianMs: round(quantile(intervals, .5), 2),
+        p95Ms: round(quantile(intervals, .95), 2),
+        callbacks,
+        callbackWorkMs: round(work),
+        meanCallbackMs: callbacks ? round(work / callbacks) : 0,
+        mode: after.mode || ctx.host.dataset.mode,
+      };
+    }
+
+    async function warmup(originalDocument) {
+      await setDisabled(true, originalDocument);
+      const ctx = context();
+      const maximum = maxScroll(ctx);
+      for (let i = 0; i < 90; i++) {
+        if (cancelled) throw new Error('Test annulé.');
+        if (frame.contentDocument !== originalDocument) throw new Error('La page du cadre a changé pendant le test.');
+        const t = i / 89;
+        ctx.win.scrollTo({ top: maximum * (t <= .5 ? t * 2 : (1 - t) * 2), behavior: 'instant' });
+        await nextFrame();
+      }
+      const loadedImages = [...ctx.doc.images].filter((image) => image.currentSrc);
+      await Promise.race([Promise.allSettled(loadedImages.map((image) => image.decode())), delay(2500)]);
+      await delay(1100);
+    }
+
+    document.querySelector('#test-button').addEventListener('click', async () => {
+      const original = context();
+      const initialScroll = original.win.scrollY;
+      const initiallyDisabled = Boolean(original.info.disabled);
+      let savedPreference;
+      let preferenceStorage;
+      let preferenceReadable = false;
+      try { preferenceStorage = original.win.localStorage; savedPreference = preferenceStorage.getItem(preferenceKey); preferenceReadable = true; } catch {}
+      testing = true;
+      cancelled = false;
+      clearTimeout(refreshTimer);
+      controls();
+      results.textContent = 'Préparation : chargement des images et fin des transitions…';
+      status.textContent = 'Comparaison en cours. Gardez cet onglet visible pour éviter une mesure faussée.';
+      try {
+        await warmup(original.doc);
+        results.textContent = 'Passage 1/2 : personnage affiché…';
+        const active = await trace(false, original.doc);
+        results.textContent = 'Passage 2/2 : personnage masqué…';
+        const hidden = await trace(true, original.doc);
+        const format = (name, data) => [
+          name,
+          `  Intervalle médian : ${data.medianMs} ms`,
+          `  Intervalle au 95e centile : ${data.p95Ms} ms`,
+          `  Calculs du personnage : ${data.callbacks}`,
+          `  Temps de calcul cumulé : ${data.callbackWorkMs} ms`,
+          `  Temps moyen par calcul : ${data.meanCallbackMs} ms`,
+        ].join('\n');
+        results.textContent = `${format(`Personnage affiché (${active.mode})`, active)}\n\n${format('Personnage masqué', hidden)}\n\nÉcart du 95e centile : ${round(active.p95Ms - hidden.p95Ms, 2)} ms.\nDeux passages indicatifs : répéter le test si les mesures fluctuent.`;
+        status.textContent = 'Comparaison terminée. Préférence et position initiales restaurées.';
+      } catch (error) {
+        results.textContent = error.message;
+        status.textContent = 'Test interrompu. Restauration de l’affichage initial.';
+      } finally {
+        try { await setDisabled(initiallyDisabled, original.doc); } catch {}
+        if (preferenceReadable) {
+          try {
+            if (savedPreference === null) preferenceStorage.removeItem(preferenceKey);
+            else preferenceStorage.setItem(preferenceKey, savedPreference);
+          } catch {}
+        }
+        try { if (frame.contentDocument === original.doc) original.win.scrollTo({ top: initialScroll, behavior: 'instant' }); } catch {}
+        testing = false;
+        controls();
+        afterChange();
+      }
+    });
+    cancelButton.addEventListener('click', () => { cancelled = true; status.textContent = 'Annulation du test…'; });
+    document.addEventListener('visibilitychange', () => { if (testing && document.hidden) cancelled = true; });
+
+    frame.addEventListener('load', async () => {
+      const version = ++loadVersion;
+      if (testing) cancelled = true;
+      observedWindow?.removeEventListener('scroll', frameScrolled);
+      observedWindow = null;
+      ready = false;
+      controls();
+      for (let attempt = 0; attempt < 40; attempt++) {
+        if (version !== loadVersion) return;
+        try {
+          const ctx = context();
+          if (ctx.host && (ctx.route.length || ctx.info.disabled === true)) {
+            ready = true;
+            observedWindow = ctx.win;
+            observedWindow.addEventListener('scroll', frameScrolled, { passive: true });
+            controls();
+            updateDiagnostics();
+            status.textContent = ctx.info.disabled
+              ? 'Portfolio prêt. Le personnage est masqué par préférence ; le test l’activera temporairement.'
+              : 'Portfolio prêt. Choisissez une étape ou faites défiler la page dans le cadre.';
+            return;
+          }
+        } catch {}
+        await delay(250);
+      }
+      status.textContent = 'Le personnage ne s’est pas initialisé. Ouvrez ce studio depuis le serveur local et vérifiez que le portfolio est bien chargé.';
+    });
+    controls();
+  </script>
+</body>
+</html>

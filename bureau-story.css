@@ -1,0 +1,20 @@
+/* Bureau content uses the same editorial frame and established portfolio tokens. */
+.project-entry+.project-entry{margin-top:80px;padding-top:80px;border-top:1px solid var(--line)}
+.project-entry-portrait{max-height:560px;display:flex;justify-content:center}
+.project-entry-portrait img{width:100%;height:560px;object-fit:contain}
+.case-bureau h1{font-size:clamp(64px,6vw,96px)}
+.case-bureau .case-finish p{font-size:clamp(26px,3.6vw,56px);line-height:1.12}
+.bureau-line{display:grid;grid-template-columns:44px 1fr;gap:24px;align-items:center;padding-block:28px}
+.bureau-line+.bureau-line{border-top:1px solid var(--line)}
+.bureau-line>span{font-size:13px;color:var(--accent)}
+.bureau-line p{font-size:clamp(20px,2vw,30px);line-height:1.3;margin:0;max-width:24ch;letter-spacing:-.025em}
+.bureau-viewer:not([open]){display:none}
+.bureau-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.bureau-viewer::backdrop{background:var(--ink)}
+.bureau-viewer-bar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;border-bottom:1px solid var(--line);font-size:12px}
+.bureau-viewer-bar button{display:inline-flex;align-items:center;gap:16px;min-height:44px}
+.bureau-viewer-bar button span{border:1px solid var(--line);border-radius:0;width:44px;height:44px;display:grid;place-items:center;font-size:24px}
+.bureau-viewer :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.bureau-viewer iframe{width:100%;flex:1;min-height:0;border:0;background:var(--ink)}
+@media(max-width:900px){.case-bureau h1{font-size:54px}.bureau-line{padding-block:16px}.bureau-line p{font-size:22px}.project-entry-portrait,.project-entry-portrait img{height:auto;max-height:480px}.project-entry+.project-entry{margin-top:48px;padding-top:48px}}
+@media(max-width:700px){.bureau-viewer-bar{padding:8px 16px;min-height:60px;font-size:10px}.case-bureau h1{font-size:50px}.bureau-line{padding-block:14px}.bureau-line p{font-size:19px}.case-bureau #bureau-credits .case-finish{padding-block:12px}.case-bureau #bureau-credits .case-finish p{font-size:26px;margin:0}.case-bureau #bureau-credits .case-finish .text-link{margin-top:8px}}
